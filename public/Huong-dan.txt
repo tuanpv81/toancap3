@@ -1,6 +1,12 @@
-﻿THƯ VIỆN GIẢNG DẠY TOÁN THPT
+BẢN DÙNG NGOẠI TUYẾN · CA 27 VÀ CA 33
+Giải nén vào thư mục mới, mở public/index.html. Giữ nguyên cả thư mục Assets và 11. Không mở HTML trực tiếp trong ZIP.
+Dữ liệu bài tập nằm ở 11/HKI/DaiSo/Ca27.data.js và Ca33.data.js. Chỉ sửa tệp tin cậy bằng trình soạn thảo UTF-8. Giữ dòng window.LESSON_DATA = và dấu chấm phẩy cuối, viết hai dấu gạch chéo ngược cho lệnh LaTeX. Giữ nguyên id và thứ tự ý để bảo toàn tiến độ.
+Ca 27 dùng practice.js, Ca 33 dùng classification.js. Ca 33 là bảng tra cứu kèm gợi ý và đáp án, dùng cùng đề gốc. Assets/JS/catalog.data.js khai báo danh mục mặc định. Khối JSON trong index dành cho bản xuất có dữ liệu riêng.
+Trước khi chuyển thư mục, tải JSON từ các trang cũ. Mở từng ca tương ứng và nhập tiến độ hoặc kết nối lại thư mục Data. Nếu danh mục khôi phục thiếu một ca, mở trực tiếp tệp HTML hoặc đặt liên kết tự động cho ca đó.
+
+THƯ VIỆN GIẢNG DẠY TOÁN THPT
 1. Giải nén toàn bộ vào một thư mục mới trên máy. Để dùng trên hai máy, chọn vị trí riêng tư trong OneDrive trung tâm đã đồng bộ và được phép sử dụng. Không giải nén đè thư mục bài giảng cũ.
-2. Mở index.html từ File Explorer trong Chrome hoặc Edge. Bản này có 432 vị trí, kèm bài Đại số lớp 11 HKI Ca 27. Chọn Đã soạn để mở nhanh. Các ca khác cần bổ sung file thực tế. Khi bổ sung giữ cấu trúc 11/HKI/DaiSo/Ca27.html, 12/HKII/HinhHoc/Ca08.html.
+2. Mở index.html từ File Explorer trong Chrome hoặc Edge. Bản này có 432 vị trí, kèm bài Đại số lớp 11 HKI Ca 27 và Ca 33. Chọn Đã soạn để mở nhanh. Các ca khác cần bổ sung file thực tế. Khi bổ sung giữ cấu trúc 11/HKI/DaiSo/Ca27.html, 12/HKII/HinhHoc/Ca08.html.
 3. Nếu đang có dữ liệu cũ, sao lưu từ trang chủ cũ. Trên trang mới chọn Quản lý dữ liệu → Khôi phục để nhập JSON hoặc HTML đã xuất trước khi kết nối thư mục trống. Khôi phục thay toàn bộ danh mục, không gộp. Sao chép các bài giảng cũ vào đúng thư mục, giữ bản sao dự phòng. Nếu cần, nhập lại tên Ca 27 và chọn liên kết Tự động.
 4. Bấm Kết nối thư mục Data và chọn đúng thư mục Data nằm cạnh index.html. Đồng ý tạo DanhSachCa.json ở lần đầu. Lần sau chọn lại thư mục và xác nhận đọc bản đã lưu trước khi sửa. Nếu tệp có sẵn, thao tác đọc thay dữ liệu trình duyệt. Tải JSON để sao lưu trước nếu có thay đổi riêng.
 5. Chọn ✎ để cập nhật trạng thái, ghi chú, liên kết. Bấm ☆ cho ca yêu thích. Gần đây ghi nhận thao tác mở liên kết, không xác minh tài liệu tồn tại. Tìm kiếm hỗ trợ tiếng Việt không dấu. Dùng Quản lý dữ liệu để dán tên từ Excel và cập nhật hàng loạt. CSV chỉ chứa tên và liên kết của bảng, nên dùng JSON để sao lưu đầy đủ danh mục.

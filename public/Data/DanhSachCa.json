@@ -1,0 +1,1425 @@
+{
+  "10-1": [
+    {
+      "soCa": 1,
+      "name": "Bài 1",
+      "auto": true
+    },
+    {
+      "soCa": 2,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 3,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 4,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 5,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 6,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 7,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 8,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 9,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 10,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 11,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 12,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 13,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 14,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 15,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 16,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 17,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 18,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 19,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 20,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 21,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 22,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 23,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 24,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 25,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 26,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 27,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 28,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 29,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 30,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 31,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 32,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 33,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 34,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 35,
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 36,
+      "name": "",
+      "auto": true
+    }
+  ],
+  "11-1": [
+    {
+      "soCa": 1,
+      "name": "",
+      "auto": true,
+      "trangThai": "Đã giảng dạy",
+      "yeuThich": false,
+      "ghiChu": ""
+    },
+    {
+      "soCa": 2,
+      "name": "",
+      "auto": true,
+      "trangThai": "Đã soạn",
+      "yeuThich": false,
+      "ghiChu": ""
+    },
+    {
+      "soCa": 3,
+      "trangThai": "Đã soạn",
+      "yeuThich": true,
+      "ghiChu": "",
+      "name": "",
+      "auto": true
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27,
+      "name": "Giới hạn hàm số",
+      "url": "11/HKI/DaiSo/Ca27.html",
+      "lanMoCuoi": 1797409684599
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33,
+      "name": "Ôn tập chương giới hạn",
+      "auto": true,
+      "trangThai": "Đã soạn",
+      "yeuThich": false,
+      "ghiChu": "",
+      "lanMoCuoi": 1797415571343
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "10-2": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "10-1-geometry": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "10-2-geometry": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "11-1-geometry": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "11-2": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27,
+      "name": "Giới hạn hàm số",
+      "auto": true,
+      "trangThai": "Chưa soạn",
+      "yeuThich": false,
+      "ghiChu": "",
+      "lanMoCuoi": 1797409299841
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "11-2-geometry": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "12-1": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3,
+      "yeuThich": true
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "12-1-geometry": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "12-2": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ],
+  "12-2-geometry": [
+    {
+      "soCa": 1
+    },
+    {
+      "soCa": 2
+    },
+    {
+      "soCa": 3
+    },
+    {
+      "soCa": 4
+    },
+    {
+      "soCa": 5
+    },
+    {
+      "soCa": 6
+    },
+    {
+      "soCa": 7
+    },
+    {
+      "soCa": 8
+    },
+    {
+      "soCa": 9
+    },
+    {
+      "soCa": 10
+    },
+    {
+      "soCa": 11
+    },
+    {
+      "soCa": 12
+    },
+    {
+      "soCa": 13
+    },
+    {
+      "soCa": 14
+    },
+    {
+      "soCa": 15
+    },
+    {
+      "soCa": 16
+    },
+    {
+      "soCa": 17
+    },
+    {
+      "soCa": 18
+    },
+    {
+      "soCa": 19
+    },
+    {
+      "soCa": 20
+    },
+    {
+      "soCa": 21
+    },
+    {
+      "soCa": 22
+    },
+    {
+      "soCa": 23
+    },
+    {
+      "soCa": 24
+    },
+    {
+      "soCa": 25
+    },
+    {
+      "soCa": 26
+    },
+    {
+      "soCa": 27
+    },
+    {
+      "soCa": 28
+    },
+    {
+      "soCa": 29
+    },
+    {
+      "soCa": 30
+    },
+    {
+      "soCa": 31
+    },
+    {
+      "soCa": 32
+    },
+    {
+      "soCa": 33
+    },
+    {
+      "soCa": 34
+    },
+    {
+      "soCa": 35
+    },
+    {
+      "soCa": 36
+    }
+  ]
+}

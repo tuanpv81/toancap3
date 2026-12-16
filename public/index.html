@@ -50,7 +50,7 @@ td select,#mode{padding:8px;background:white;border:1px solid #dce1ed;border-rad
 </main>
 <dialog id="editor"><form id="form"><h2 id="caption"></h2>
 <label>Tên bài<input id="lesson" placeholder="Ví dụ: Giới hạn hàm số"></label>
-<label>Liên kết <select id="mode"><option>Tự động</option><option>Tùy chỉnh</option><option>Chưa có</option></select></label><p id="path"></p><label id="custom">Liên kết hoặc đường dẫn tệp<input id="url" placeholder="Ví dụ: lop11/ky1/ca01.html"></label>
+<label>Liên kết <select id="mode"><option>Tự động</option><option>Tùy chỉnh</option><option>Chưa có</option></select></label><p id="path"></p><label id="custom">Liên kết hoặc đường dẫn tệp<input id="url" placeholder="Ví dụ: 11/HKI/DaiSo/Ca01.html"></label>
 <a id="openDoc" target="_blank" rel="noopener">Mở tài liệu ↗</a>
 <footer><button type="button" id="move"></button><button type="button" id="cancel">Đóng</button><button class="primary">Lưu thay đổi</button></footer></form></dialog>
 <dialog id="manage">
@@ -63,12 +63,15 @@ td select,#mode{padding:8px;background:white;border:1px solid #dce1ed;border-rad
 <footer><small id="msg" role="status"></small><button id="discard">Đóng</button><button class="primary" id="apply">Lưu bảng</button></footer>
 <input hidden type="file" id="file">
 </dialog>
-<script id="data" type="application/json">{}</script>
+<script id="data" type="application/json">{"11-1": [{"soCa": 1}, {"soCa": 2}, {"soCa": 3}, {"soCa": 4}, {"soCa": 5}, {"soCa": 6}, {"soCa": 7}, {"soCa": 8}, {"soCa": 9}, {"soCa": 10}, {"soCa": 11}, {"soCa": 12}, {"soCa": 13}, {"soCa": 14}, {"soCa": 15}, {"soCa": 16}, {"soCa": 17}, {"soCa": 18}, {"soCa": 19}, {"soCa": 20}, {"soCa": 21}, {"soCa": 22}, {"soCa": 23}, {"soCa": 24}, {"soCa": 25}, {"soCa": 26}, {"soCa": 27, "name": "Giới hạn hàm số tại vô cực", "auto": true}, {"soCa": 28}, {"soCa": 29}, {"soCa": 30}, {"soCa": 31}, {"soCa": 32}, {"soCa": 33}, {"soCa": 34}, {"soCa": 35}, {"soCa": 36}]}</script>
 <script>
 const $=id=>document.getElementById(id), classes=[...document.querySelectorAll('article button')], terms=[...document.querySelectorAll('#terms button')], subjects=[...document.querySelectorAll('#subjects button')];let subject=0;
-let db=JSON.parse($('data').textContent),g=10,t=1,n,key,rows;
+let db=JSON.parse($('data').textContent),g=11,t=1,n,key,rows;
 const storageKey='toan-v1:'+location.pathname;
 function valid(url){try{return !url||['http:','https:','file:'].includes(new URL(url,location.href).protocol)}catch{return false}}
+function semesterPath(url){
+return url.replace(/^(\.\/)?(1[012]\/HK)([12])(?=\/)/,(_,prefix,base,num)=>(prefix||'')+base+(num==='1'?'I':'II'))
+}
 function check(d){
 if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Sai định dạng dữ liệu.');
 for(let [k,list] of Object.entries(d)){
@@ -79,7 +82,7 @@ list.forEach((r,i)=>{
 const id=Object.hasOwn(r,'soCa')?r.soCa:i+1;
 if(!Number.isInteger(id)||id<1||id>5000)throw Error('Số ca không hợp lệ trong '+k+'.');
 if(numbered.has(id))throw Error('Trùng số ca '+id+' trong '+k+'.');
-let {soCa,...item}=r;numbered.set(id,item)
+let {soCa,...item}=r;if(item.url)item.url=semesterPath(item.url);numbered.set(id,item)
 });
 d[k]=Array.from({length:Math.max(list.length,...numbered.keys())},(_,i)=>numbered.get(i+1)||{});
 }return d}
@@ -90,10 +93,10 @@ db=check(db);
 const base=document.documentElement.cloneNode(true);
 try{let old=localStorage.getItem(storageKey);if(old){let local=check(JSON.parse(old));if(!Object.keys(db).length||JSON.stringify(local)===JSON.stringify(db)||confirm('Có dữ liệu khác đã lưu trên trình duyệt. Chọn OK để dùng dữ liệu trình duyệt hoặc Hủy để dùng dữ liệu trong file.'))db=local}}catch{}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(numberedData()))}catch{alert('Không lưu được vào trình duyệt. Hãy chọn Lưu bản HTML trước khi đóng.')}}
-const pathFor=i=>g+'/HK'+t+'/'+(subject?'HinhHoc':'DaiSo')+'/Ca'+String(i+1).padStart(2,'0')+'.html';
+const pathFor=i=>g+'/HK'+(t===1?'I':'II')+'/'+(subject?'HinhHoc':'DaiSo')+'/Ca'+String(i+1).padStart(2,'0')+'.html';
 const mode=r=>r.url?1:r.manualOff||(!r.auto&&r.name)?2:0;
 const link=(r,i)=>r.url||(r.auto&&r.name?pathFor(i):'');
-function record(name,url,m){name=name.trim();url=url.trim();if(m===1&&(!url||!valid(url)))throw Error('Cần đường dẫn hợp lệ.');return m===1?{name,url}:m===2?{name,manualOff:true}:{name,auto:true}}
+function record(name,url,m){name=name.trim();url=semesterPath(url.trim());if(m===1&&(!url||!valid(url)))throw Error('Cần đường dẫn hợp lệ.');return m===1?{name,url}:m===2?{name,manualOff:true}:{name,auto:true}}
 function render(){
 subjects.forEach((b,i)=>b.setAttribute('aria-pressed',subject===i));
 key=g+'-'+t+(subject?'-geometry':'');rows=db[key]??=Array.from({length:36},()=>({}));
@@ -193,7 +196,7 @@ if(!/^\d+$/.test(id)||+id<1||+id>5000||seen.has(+id)||a.length<2||a.length>4)thr
 seen.add(+id);let i=+id-1;while(list.length<=i)list.push({});
 let m=type?modes.indexOf(type):url?1:0;
 if(m<0)throw Error('Kiểu liên kết không hợp lệ ở ca '+id);
-if(a.length===2)list[i]={...list[i],name,auto:mode(list[i])===0};
+url=semesterPath(url);if(a.length===2)list[i]={...list[i],name,auto:mode(list[i])===0};
 else{if(m===0&&url&&url!==pathFor(i))m=1;list[i]=record(name,url,m)}
 }
 if(confirm('Cập nhật '+seen.size+' dòng trong '+$('heading').textContent+'? Các ô trống trong CSV có thể xóa dữ liệu.')){fill(list);changed();message('Kiểm tra dữ liệu rồi chọn Lưu bảng.')}

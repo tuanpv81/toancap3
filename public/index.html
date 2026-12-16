@@ -1,39 +1,44 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sổ tay Toán THPT</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#192541;font:16px/1.5 Arial,sans-serif}main{width:min(1080px,92%);margin:auto;padding-bottom:60px}header,section,nav,footer{display:flex;align-items:center;gap:10px}header{padding:24px 0;font-size:20px;font-weight:bold}header b{background:#374fc2;color:white;border-radius:12px;width:40px;text-align:center;font: bold 30px/40px Georgia}button,input{font:inherit;color:inherit;border:1px solid #dce1ed;background:white;border-radius:12px;padding:11px 16px;min-width:0}button{cursor:pointer;font-weight:600;transition:.16s}button:hover{border-color:#5268d9;color:#324bc0;transform:translateY(-2px)}.right{margin-left:auto;font-size:14px}h1{font-size:32px;margin:8px 0 18px;letter-spacing:-1px}article{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}article button{position:relative;overflow:hidden;text-align:left;padding:24px;background:var(--bg);color:var(--ink);border:2px solid transparent;border-radius:20px}article strong{display:block;font-size:44px;line-height:1.2}article svg{position:absolute;width:43%;right:3%;top:8%;height:84%;stroke:currentColor;fill:none;stroke-width:1.6}article [aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 7px 18px #1a28541a}section{margin:34px 0 20px;flex-wrap:wrap}nav{background:#e8ebf3;border-radius:13px;padding:4px;gap:2px}nav button{background:none;border:0;color:#56617a;padding:9px 20px}nav [aria-pressed=true]{background:white;color:#3049ba;box-shadow:0 2px 5px #162c5714}#search{margin-left:auto;width:190px}h2{font-size:21px;margin:0}small,p{color:#63708a}#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0}#grid button{display:flex;justify-content:space-between;align-items:center;padding:17px 15px}i{font:20px Arial;color:#8b96ac}.ready{background:#effaf6;border-color:#9edaca}.ready i{color:#078667}dialog{width:min(430px,94%);border:0;border-radius:20px;padding:26px;color:inherit}dialog::backdrop{background:#10204577}label{display:block;margin:15px 0}label input{width:100%;margin-top:5px}footer{justify-content:flex-end;flex-wrap:wrap;margin-top:22px}.primary{background:#364fc1;color:white}.primary:hover{color:white;background:#243caa}a{color:#3049ba}button:focus-visible{outline:3px solid #edaa36}
 @media(max-width:850px){#grid{grid-template-columns:repeat(4,1fr)}article button{padding:15px}}
 @media(max-width:620px){article{gap:8px}article button{text-align:center;padding:12px 0;border-radius:14px}article svg{display:none}article strong{font-size:32px}article span{font-size:14px}header{font-size:16px}h1{font-size:26px}section{margin:20px 0}nav{flex:1}nav button{flex:1;padding:9px 6px}#search{width:100%}#grid{grid-template-columns:repeat(3,1fr);gap:8px}#grid button{padding:13px 9px;font-size:15px}header button{padding:9px}footer button{padding:10px}}
+#subjects [aria-pressed=true]{background:#263d85;color:white}
+@media(max-width:920px){section nav{flex:1 1 45%}nav button{flex:1;white-space:nowrap;padding:9px 6px}#search{flex:1 1 65%;width:auto}}
+@media(max-width:620px){section nav{flex-basis:100%}#search{flex-basis:50%}#add{padding:11px 9px}h2{font-size:18px}}
 </style>
-</head><body><main>
+<main>
 <header><b>π</b> Toán THPT<button class="right" id="exportBtn">↓ Lưu bản HTML</button></header>
 <h1>Thư viện ca học</h1>
 <article>
-<button style="--bg:#e4eaff;--ink:#3853c6" aria-pressed="true"><span>Toán lớp</span><strong>10</strong><svg viewBox="0 0 130 110"><path d="M8 77H123M65 5V104M59 12L65 5 71 12M116 71L123 77 116 83" opacity=".55"></path><path d="M12 12Q65 174 118 12" stroke-width="3"></path><circle cx="65" cy="93" r="4" fill="#ffcf69"></circle></svg></button>
-<button style="--bg:#dcf4ee;--ink:#087969" aria-pressed="false"><span>Toán lớp</span><strong>11</strong><svg viewBox="0 0 130 110"><path d="M8 56H124M64 4V106" opacity=".5"></path><circle cx="64" cy="56" r="44"></circle><path d="M64 56L95 25V56Z" fill="currentColor" fill-opacity=".16"></path><path d="M80 56Q80 49 75 45"></path><circle cx="95" cy="25" r="4" fill="#ffcf69"></circle></svg></button>
-<button style="--bg:#eee7ff;--ink:#7450b9" aria-pressed="false"><span>Toán lớp</span><strong>12</strong><svg viewBox="0 0 130 110"><path d="M64 7L111 30V80L64 103 17 80V30Z M17 30L64 54 111 30M64 54V103"></path><path stroke-dasharray="4 4" d="M64 7V57L17 80M64 57L111 80"></path><path d="M17 80L111 30" stroke-width="2.5"></path><circle cx="111" cy="30" r="4" fill="#ffcf69"></circle></svg></button>
+<button style="--bg:#e4eaff;--ink:#3853c6"><span>Toán lớp</span><strong>10</strong><svg viewBox="0 0 130 110"><path d="M8 77H123M65 5V104M59 12L65 5 71 12M116 71L123 77 116 83" opacity=".55"/><path d="M12 12Q65 174 118 12" stroke-width="3"/><circle cx="65" cy="93" r="4" fill="#ffcf69"/></svg></button>
+<button style="--bg:#dcf4ee;--ink:#087969"><span>Toán lớp</span><strong>11</strong><svg viewBox="0 0 130 110"><path d="M8 56H124M64 4V106" opacity=".5"/><circle cx="64" cy="56" r="44"/><path d="M64 56L95 25V56Z" fill="currentColor" fill-opacity=".16"/><path d="M80 56Q80 49 75 45"/><circle cx="95" cy="25" r="4" fill="#ffcf69"/></svg></button>
+<button style="--bg:#eee7ff;--ink:#7450b9"><span>Toán lớp</span><strong>12</strong><svg viewBox="0 0 130 110"><path d="M64 7L111 30V80L64 103 17 80V30Z M17 30L64 54 111 30M64 54V103"/><path stroke-dasharray="4 4" d="M64 7V57L17 80M64 57L111 80"/><path d="M17 80L111 30" stroke-width="2.5"/><circle cx="111" cy="30" r="4" fill="#ffcf69"/></svg></button>
 </article>
-<section><nav><button aria-pressed="true">Học kỳ I</button><button aria-pressed="false">Học kỳ II</button></nav><input id="search" type="search" placeholder="Tìm số ca hoặc tên bài" aria-label="Tìm ca"><button id="add">＋ Thêm ca</button></section>
-<h2 id="heading">Toán lớp 10 · Học kỳ I</h2><small id="summary">36 ca học · 0 ca có tài liệu</small>
+<section><nav id="terms" aria-label="Học kỳ"><button>Học kỳ I</button><button>Học kỳ II</button></nav><nav id="subjects" aria-label="Môn học"><button>Đại số</button><button>Hình học</button></nav><input id="search" type="search" placeholder="Tìm số ca hoặc tên bài" aria-label="Tìm ca"><button id="add">＋ Thêm ca</button></section>
+<h2 id="heading"></h2><small id="summary"></small>
 <div id="grid"></div>
 <small id="hint">Chọn một ca để thêm tên bài và liên kết tài liệu. Ca đã có liên kết sẽ có màu xanh lá.</small>
 </main>
-<dialog id="editor"><form id="form"><h2 id="caption">Toán lớp 10 · Học kỳ I · Ca 2</h2>
+<dialog id="editor"><form id="form"><h2 id="caption"></h2>
 <label>Tên bài<input id="lesson" placeholder="Ví dụ: Giới hạn hàm số"></label>
 <label>Liên kết hoặc đường dẫn tệp<input id="url" placeholder="Ví dụ: lop11/ky1/ca01.html"></label>
-<a id="openDoc" target="_blank" rel="noopener" hidden="" href="">Mở tài liệu ↗</a>
-<footer><button type="button" id="cancel">Đóng</button><button class="primary">Lưu thay đổi</button></footer></form></dialog>
-<script id="data" type="application/json">{"10-1":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}],"10-2":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}],"11-1":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}],"11-2":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}],"12-1":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]}</script>
+<a id="openDoc" target="_blank" rel="noopener">Mở tài liệu ↗</a>
+<footer><button type="button" id="move"></button><button type="button" id="cancel">Đóng</button><button class="primary">Lưu thay đổi</button></footer></form></dialog>
+<script id="data" type="application/json">{}</script>
 <script>
-const $=id=>document.getElementById(id), classes=[...document.querySelectorAll('article button')], terms=[...document.querySelectorAll('nav button')];
+const $=id=>document.getElementById(id), classes=[...document.querySelectorAll('article button')], terms=[...document.querySelectorAll('#terms button')], subjects=[...document.querySelectorAll('#subjects button')];let subject=0;
 let db=JSON.parse($('data').textContent),g=10,t=1,n,key,rows;
 const storageKey='toan-v1:'+location.pathname;
 try{db=JSON.parse(localStorage.getItem(storageKey))||db}catch{}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(db))}catch{$('hint').textContent='Trình duyệt chặn lưu cục bộ. Hãy lưu bản HTML trước khi đóng.'}}
 function render(){
-key=g+'-'+t;rows=db[key]??=Array.from({length:36},()=>({}));
+subjects.forEach((b,i)=>b.setAttribute('aria-pressed',subject===i));
+key=g+'-'+t+(subject?'-geometry':'');rows=db[key]??=Array.from({length:36},()=>({}));
 classes.forEach((b,i)=>b.setAttribute('aria-pressed',g===10+i));terms.forEach((b,i)=>b.setAttribute('aria-pressed',t===1+i));
-$('heading').textContent='Toán lớp '+g+' · Học kỳ '+(t===1?'I':'II');
+$('heading').textContent='Toán lớp '+g+' · Học kỳ '+(t===1?'I':'II')+' · '+subjects[subject].textContent;
 $('summary').textContent=rows.length+' ca học · '+rows.filter(r=>r.url).length+' ca có tài liệu';
 let q=$('search').value.trim().toLowerCase(),grid=$('grid');grid.replaceChildren();
 rows.forEach((r,i)=>{
@@ -45,13 +50,19 @@ icon.textContent=r.url?'↗':'›';b.className=r.url?'ready':'';b.append(s,icon)
 }
 function reset(){$('search').value='';render()}
 classes.forEach((b,i)=>b.onclick=()=>{g=i+10;reset()});terms.forEach((b,i)=>b.onclick=()=>{t=i+1;reset()});
+subjects.forEach((b,i)=>b.onclick=()=>{subject=i;reset()});
 $('search').oninput=render;
-function edit(i){n=i;let r=rows[i]||{};$('caption').textContent=$('heading').textContent+' · Ca '+(i+1);$('lesson').value=r.name||'';$('url').value=r.url||'';$('url').setCustomValidity('');$('openDoc').hidden=!r.url;$('openDoc').href=r.url||'';$('editor').showModal()}
+$('move').onclick=()=>{
+let dest=g+'-'+t+(subject?'':'-geometry'),other=db[dest]??=Array.from({length:36},()=>({}));
+if(other[n]?.url||other[n]?.name){alert('Ca này đã có dữ liệu ở môn kia. Vui lòng kiểm tra trước khi chuyển.');return}
+while(other.length<=n)other.push({});
+other[n]=rows[n];rows[n]={};save();$('editor').close();subject=1-subject;reset();$('grid').children[n].focus()
+};
+function edit(i){$('move').textContent='Chuyển sang '+subjects[1-subject].textContent;$('move').hidden=!(rows[i]?.url||rows[i]?.name);n=i;let r=rows[i]||{};$('caption').textContent=$('heading').textContent+' · Ca '+(i+1);$('lesson').value=r.name||'';$('url').value=r.url||'';$('url').setCustomValidity('');$('openDoc').hidden=!r.url;$('openDoc').href=r.url||'';$('editor').showModal()}
 $('add').onclick=()=>edit(rows.length);$('cancel').onclick=()=>$('editor').close();
-$('url').oninput=()=>{$('url').setCustomValidity('');$('openDoc').hidden=true};
+$('lesson').oninput=()=>{$('move').hidden=true};$('url').oninput=()=>{$('move').hidden=true;$('url').setCustomValidity('');$('openDoc').hidden=true};
 $('form').onsubmit=e=>{e.preventDefault();let url=$('url').value.trim();try{if(url&&!['http:','https:','file:'].includes(new URL(url,location.href).protocol))throw Error()}catch{$('url').setCustomValidity('Hãy nhập liên kết web hoặc đường dẫn tệp hợp lệ.');$('url').reportValidity();return}
 rows[n]={name:$('lesson').value.trim(),url};save();$('editor').close();reset();$('grid').children[n].focus()};
 $('exportBtn').onclick=()=>{let clone=document.documentElement.cloneNode(true);clone.querySelector('#data').textContent=JSON.stringify(db).replaceAll('<','\\u003c');clone.querySelector('#grid').replaceChildren();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>',clone.outerHTML],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 render()
-</script>
-</body></html>
+</script></html>

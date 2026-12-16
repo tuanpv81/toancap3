@@ -8,9 +8,35 @@
 #subjects [aria-pressed=true]{background:#263d85;color:white}
 @media(max-width:920px){section nav{flex:1 1 45%}nav button{flex:1;white-space:nowrap;padding:9px 6px}#search{flex:1 1 65%;width:auto}}
 @media(max-width:620px){section nav{flex-basis:100%}#search{flex-basis:50%}#add{padding:11px 9px}h2{font-size:18px}}
+
+header{flex-wrap:wrap}header button,#tools button{font-size:14px}
+#grid .card{display:flex;align-items:stretch;background:white;border:1px solid #dce1ed;border-radius:14px;overflow:hidden;min-height:64px}
+#grid .card:hover{border-color:#5268d9;box-shadow:0 3px 12px #273fa010}
+#grid .card.ready{background:#e6f8ef;border-color:#9edaca}
+#grid .card>*{background:none;border:0;border-radius:0;padding:13px 10px;display:flex;align-items:center}
+#grid .card>*:first-child{flex:1;min-width:0;text-align:left;text-decoration:none;font-weight:bold;color:#192541}
+#grid .card>*:last-child{color:#50618b;font-size:20px;padding:8px 12px}
+#grid .card>*:hover{background:#2943aa0c;transform:none}
+#grid .card>*:focus-visible{outline-offset:-3px}
+#grid small{display:block;font-weight:400;color:#465773;overflow-wrap:anywhere}
+#manage{width:min(960px,96%);padding:20px}
+#tools,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tools{margin:14px 0}#tools button{padding:8px 11px}
+.scroll{max-height:50vh;overflow:auto;border:1px solid #dde3f0;border-radius:12px}
+table{width:100%;border-spacing:0;text-align:left;font-size:15px}
+th{position:sticky;top:0;background:#eef2ff;color:#294291;z-index:1}
+th,td{padding:7px;border-bottom:1px solid #edf0f6;white-space:nowrap}
+td input{width:100%;min-width:170px;padding:9px;border-radius:7px}
+td:nth-child(2){width:38%}td:nth-child(3){width:46%}
+td input::placeholder{color:#72819c}
+td select,#mode{padding:8px;background:white;border:1px solid #dce1ed;border-radius:8px;color:inherit;font:inherit}
+#manage p,#editor p{font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+#manage footer{margin-top:12px}#msg{color:#155c52;margin-right:auto}
+#manage::backdrop{background:#101d3b88}
+@media(max-width:640px){header{gap:6px;padding:16px 0}header button{font-size:12px;padding:9px 6px}header b{display:none}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#manage{padding:12px}#tools{gap:5px}#tools button{padding:6px;font-size:13px}.scroll{max-height:43vh}#manage footer button{font-size:14px;padding:9px}}
 </style>
 <main>
-<header><b>π</b> Toán THPT<button class="right" id="exportBtn">↓ Lưu bản HTML</button></header>
+<header><b>π</b> Toán THPT<button class="right primary" id="manager">Quản lý dữ liệu</button><button id="exportBtn">↓ Lưu bản HTML</button></header>
 <h1>Thư viện ca học</h1>
 <article>
 <button style="--bg:#e4eaff;--ink:#3853c6"><span>Toán lớp</span><strong>10</strong><svg viewBox="0 0 130 110"><path d="M8 77H123M65 5V104M59 12L65 5 71 12M116 71L123 77 116 83" opacity=".55"/><path d="M12 12Q65 174 118 12" stroke-width="3"/><circle cx="65" cy="93" r="4" fill="#ffcf69"/></svg></button>
@@ -20,32 +46,68 @@
 <section><nav id="terms" aria-label="Học kỳ"><button>Học kỳ I</button><button>Học kỳ II</button></nav><nav id="subjects" aria-label="Môn học"><button>Đại số</button><button>Hình học</button></nav><input id="search" type="search" placeholder="Tìm số ca hoặc tên bài" aria-label="Tìm ca"><button id="add">＋ Thêm ca</button></section>
 <h2 id="heading"></h2><small id="summary"></small>
 <div id="grid"></div>
-<small id="hint">Chọn một ca để thêm tên bài và liên kết tài liệu. Ca đã có liên kết sẽ có màu xanh lá.</small>
+<small id="hint">Chọn tên ca để mở tài liệu hoặc ✎ để sửa. Màu xanh cho biết ca đã có đường dẫn, chưa xác minh tệp tồn tại.</small>
 </main>
 <dialog id="editor"><form id="form"><h2 id="caption"></h2>
 <label>Tên bài<input id="lesson" placeholder="Ví dụ: Giới hạn hàm số"></label>
-<label>Liên kết hoặc đường dẫn tệp<input id="url" placeholder="Ví dụ: lop11/ky1/ca01.html"></label>
+<label>Liên kết <select id="mode"><option>Tự động</option><option>Tùy chỉnh</option><option>Chưa có</option></select></label><p id="path"></p><label id="custom">Liên kết hoặc đường dẫn tệp<input id="url" placeholder="Ví dụ: lop11/ky1/ca01.html"></label>
 <a id="openDoc" target="_blank" rel="noopener">Mở tài liệu ↗</a>
 <footer><button type="button" id="move"></button><button type="button" id="cancel">Đóng</button><button class="primary">Lưu thay đổi</button></footer></form></dialog>
+<dialog id="manage">
+<div class="bar"><h2 id="title"></h2><button class="right" id="backup">Sao lưu toàn bộ</button><button id="restore">Khôi phục</button></div>
+<p>Chọn ô tên bài rồi dán một cột từ Excel bằng Ctrl + V. Dán thêm cột thứ hai nếu muốn đặt liên kết riêng. Ô trống khi dán sẽ giữ dữ liệu cũ.</p>
+<div id="tools"><button id="more">＋ Thêm ca</button><button id="csvIn">Nhập CSV</button><button id="csvOut">Xuất CSV</button><small>CSV chỉ áp dụng cho bảng đang mở.</small></div>
+<div class="scroll"><table><thead><tr><th>Ca</th><th>Tên bài</th><th>Đường dẫn</th><th>Liên kết</th></tr></thead><tbody id="bodyRows"></tbody></table></div>
+<p>Tự động tạo đường dẫn khi có tên bài. Chọn “Chưa có” nếu chưa có tài liệu. Gõ vào cột đường dẫn để thay liên kết.</p>
+<small>Sao lưu và khôi phục áp dụng cho cả 3 lớp. Hãy lưu bảng trước khi sao lưu.</small>
+<footer><small id="msg" role="status"></small><button id="discard">Đóng</button><button class="primary" id="apply">Lưu bảng</button></footer>
+<input hidden type="file" id="file">
+</dialog>
 <script id="data" type="application/json">{}</script>
 <script>
 const $=id=>document.getElementById(id), classes=[...document.querySelectorAll('article button')], terms=[...document.querySelectorAll('#terms button')], subjects=[...document.querySelectorAll('#subjects button')];let subject=0;
 let db=JSON.parse($('data').textContent),g=10,t=1,n,key,rows;
 const storageKey='toan-v1:'+location.pathname;
-try{db=JSON.parse(localStorage.getItem(storageKey))||db}catch{}
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(db))}catch{$('hint').textContent='Trình duyệt chặn lưu cục bộ. Hãy lưu bản HTML trước khi đóng.'}}
+function valid(url){try{return !url||['http:','https:','file:'].includes(new URL(url,location.href).protocol)}catch{return false}}
+function check(d){
+if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Sai định dạng dữ liệu.');
+for(let [k,list] of Object.entries(d)){
+if(!/^1[012]-[12](-geometry)?$/.test(k)||!Array.isArray(list)||list.length>5000)throw Error('Sai cấu trúc danh sách ca.');
+for(let r of list)if(!r||typeof r!=='object'||Array.isArray(r)||typeof (r.name??'')!=='string'||typeof (r.url??'')!=='string'||!valid(r.url))throw Error('Dữ liệu ca hoặc liên kết không hợp lệ.')
+let numbered=new Map();
+list.forEach((r,i)=>{
+const id=Object.hasOwn(r,'soCa')?r.soCa:i+1;
+if(!Number.isInteger(id)||id<1||id>5000)throw Error('Số ca không hợp lệ trong '+k+'.');
+if(numbered.has(id))throw Error('Trùng số ca '+id+' trong '+k+'.');
+let {soCa,...item}=r;numbered.set(id,item)
+});
+d[k]=Array.from({length:Math.max(list.length,...numbered.keys())},(_,i)=>numbered.get(i+1)||{});
+}return d}
+function numberedData(){
+return Object.fromEntries(Object.entries(db).map(([k,list])=>[k,list.map((r,i)=>({soCa:i+1,...r}))]))
+}
+db=check(db);
+const base=document.documentElement.cloneNode(true);
+try{let old=localStorage.getItem(storageKey);if(old){let local=check(JSON.parse(old));if(!Object.keys(db).length||JSON.stringify(local)===JSON.stringify(db)||confirm('Có dữ liệu khác đã lưu trên trình duyệt. Chọn OK để dùng dữ liệu trình duyệt hoặc Hủy để dùng dữ liệu trong file.'))db=local}}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(numberedData()))}catch{alert('Không lưu được vào trình duyệt. Hãy chọn Lưu bản HTML trước khi đóng.')}}
+const pathFor=i=>g+'/HK'+t+'/'+(subject?'HinhHoc':'DaiSo')+'/Ca'+String(i+1).padStart(2,'0')+'.html';
+const mode=r=>r.url?1:r.manualOff||(!r.auto&&r.name)?2:0;
+const link=(r,i)=>r.url||(r.auto&&r.name?pathFor(i):'');
+function record(name,url,m){name=name.trim();url=url.trim();if(m===1&&(!url||!valid(url)))throw Error('Cần đường dẫn hợp lệ.');return m===1?{name,url}:m===2?{name,manualOff:true}:{name,auto:true}}
 function render(){
 subjects.forEach((b,i)=>b.setAttribute('aria-pressed',subject===i));
 key=g+'-'+t+(subject?'-geometry':'');rows=db[key]??=Array.from({length:36},()=>({}));
 classes.forEach((b,i)=>b.setAttribute('aria-pressed',g===10+i));terms.forEach((b,i)=>b.setAttribute('aria-pressed',t===1+i));
 $('heading').textContent='Toán lớp '+g+' · Học kỳ '+(t===1?'I':'II')+' · '+subjects[subject].textContent;
-$('summary').textContent=rows.length+' ca học · '+rows.filter(r=>r.url).length+' ca có tài liệu';
+$('summary').textContent=rows.length+' ca học · '+rows.filter((r,i)=>link(r,i)).length+' ca có đường dẫn';
 let q=$('search').value.trim().toLowerCase(),grid=$('grid');grid.replaceChildren();
 rows.forEach((r,i)=>{
 if(q&&(/^\d+$/.test(q)?+q!==i+1:!('ca '+(i+1)+' '+(r.name||'')).toLowerCase().includes(q)))return;
-let b=document.createElement('button'),s=document.createElement('span'),icon=document.createElement('i');
-s.textContent='Ca '+(i+1);if(r.name){let sub=document.createElement('small');sub.style='display:block;font-weight:400;overflow-wrap:anywhere';sub.textContent=r.name;s.append(sub)}
-icon.textContent=r.url?'↗':'›';b.className=r.url?'ready':'';b.append(s,icon);b.onclick=()=>edit(i);grid.append(b)
+let href=link(r,i),card=document.createElement('div'),b=document.createElement(href?'a':'button'),s=document.createElement('span'),pen=document.createElement('button');
+card.className='card'+(href?' ready':'');s.textContent='Ca '+(i+1)+(href?' ↗':'');
+if(r.name){let sub=document.createElement('small');sub.textContent=r.name;s.append(sub)}
+if(href){b.href=href;b.target='_blank';b.rel='noopener';b.title=href}else b.onclick=()=>edit(i);
+pen.textContent='✎';pen.title='Sửa ca '+(i+1);pen.setAttribute('aria-label',pen.title);pen.onclick=()=>edit(i);b.append(s);card.append(b,pen);grid.append(card)
 });if(!grid.childElementCount)grid.textContent='Không tìm thấy ca học.';
 }
 function reset(){$('search').value='';render()}
@@ -56,13 +118,97 @@ $('move').onclick=()=>{
 let dest=g+'-'+t+(subject?'':'-geometry'),other=db[dest]??=Array.from({length:36},()=>({}));
 if(other[n]?.url||other[n]?.name){alert('Ca này đã có dữ liệu ở môn kia. Vui lòng kiểm tra trước khi chuyển.');return}
 while(other.length<=n)other.push({});
-other[n]=rows[n];rows[n]={};save();$('editor').close();subject=1-subject;reset();$('grid').children[n].focus()
+other[n]=rows[n];rows[n]={};save();$('editor').close();subject=1-subject;reset();$('grid').children[n].firstChild.focus()
 };
-function edit(i){$('move').textContent='Chuyển sang '+subjects[1-subject].textContent;$('move').hidden=!(rows[i]?.url||rows[i]?.name);n=i;let r=rows[i]||{};$('caption').textContent=$('heading').textContent+' · Ca '+(i+1);$('lesson').value=r.name||'';$('url').value=r.url||'';$('url').setCustomValidity('');$('openDoc').hidden=!r.url;$('openDoc').href=r.url||'';$('editor').showModal()}
+function preview(){
+let m=$('mode').selectedIndex;
+$('custom').hidden=m!==1;$('path').textContent=m===0?'Đường dẫn khi có tên bài: '+pathFor(n):'';
+$('openDoc').hidden=true;$('move').hidden=true
+}
+function edit(i){
+n=i;let r=rows[i]||{};
+$('caption').textContent=$('heading').textContent+' · Ca '+(i+1);
+$('lesson').value=r.name||'';$('url').value=r.url||'';$('mode').selectedIndex=mode(r);preview();
+$('move').textContent='Chuyển sang '+subjects[1-subject].textContent;$('move').hidden=!(r.url||r.name);
+$('openDoc').hidden=!link(r,i);$('openDoc').href=link(r,i);$('editor').showModal()
+}
 $('add').onclick=()=>edit(rows.length);$('cancel').onclick=()=>$('editor').close();
-$('lesson').oninput=()=>{$('move').hidden=true};$('url').oninput=()=>{$('move').hidden=true;$('url').setCustomValidity('');$('openDoc').hidden=true};
-$('form').onsubmit=e=>{e.preventDefault();let url=$('url').value.trim();try{if(url&&!['http:','https:','file:'].includes(new URL(url,location.href).protocol))throw Error()}catch{$('url').setCustomValidity('Hãy nhập liên kết web hoặc đường dẫn tệp hợp lệ.');$('url').reportValidity();return}
-rows[n]={name:$('lesson').value.trim(),url};save();$('editor').close();reset();$('grid').children[n].focus()};
-$('exportBtn').onclick=()=>{let clone=document.documentElement.cloneNode(true);clone.querySelector('#data').textContent=JSON.stringify(db).replaceAll('<','\\u003c');clone.querySelector('#grid').replaceChildren();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>',clone.outerHTML],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('lesson').oninput=$('url').oninput=$('mode').onchange=preview;
+$('form').onsubmit=e=>{e.preventDefault();try{rows[n]=record($('lesson').value,$('url').value,$('mode').selectedIndex)}catch(err){return alert(err.message)}
+save();$('editor').close();reset();$('grid').children[n].firstChild.focus()};
+function download(file,text,type='application/json'){
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('exportBtn').onclick=()=>{let clone=base.cloneNode(true);clone.querySelector('#data').textContent=JSON.stringify(numberedData()).replaceAll('<','\\u003c');download('index.html','<!doctype html>'+clone.outerHTML,'text/html;charset=utf-8')};
+const body=$('bodyRows'),message=t=>$('msg').textContent=t;
+let dirty=false;
+function changed(){dirty=true;message('Có thay đổi chưa lưu')}
+function addRow(r={}){
+let i=body.rows.length,tr=body.insertRow();tr.insertCell().textContent=i+1;
+let title=document.createElement('input'),url=document.createElement('input'),sel=$('mode').cloneNode(true);sel.removeAttribute('id');
+for(let [j,el] of [title,url,sel].entries()){tr.insertCell().append(el);el.setAttribute('aria-label',['Tên bài','Đường dẫn','Kiểu liên kết'][j]+' ca '+(i+1))}
+title.value=r.name||'';title.placeholder='Nhập tên bài';url.value=r.url||'';sel.selectedIndex=mode(r);
+function sync(){url.placeholder=sel.selectedIndex===0?pathFor(i):sel.selectedIndex===1?'Nhập liên kết':'—'}
+sync();sel.onchange=()=>{if(sel.selectedIndex!==1)url.value='';sync();changed()};
+title.oninput=changed;url.oninput=()=>{sel.selectedIndex=url.value.trim()?1:0;sync();changed()};
+for(let [col,input] of [title,url].entries())input.onpaste=e=>{
+let txt=e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n').replace(/\n+$/,'');
+if(!/[\n\t]/.test(txt))return;e.preventDefault();
+let lines=txt.split('\n').map(x=>x.split('\t'));
+if(lines.some(a=>a.length>2-col)||i+lines.length>5000)return alert('Hãy dán một cột tên bài hoặc hai cột tên bài và liên kết, tối đa 5.000 ca.');
+if(lines.some((a,j)=>a.some((v,k)=>v.trim()&&body.rows[i+j]?.querySelectorAll('input')[k+col].value))&&!confirm('Dán đè các ô đã có dữ liệu?'))return;
+lines.forEach((a,j)=>{while(body.rows.length<=i+j)addRow();a.forEach((v,k)=>{if(!v.trim())return;let cell=body.rows[i+j].querySelectorAll('input')[k+col];cell.value=v.trim();cell.oninput()})});message('Đã dán '+lines.length+' dòng. Chọn Lưu bảng để xác nhận.')
+}
+}
+function fill(list){body.replaceChildren();list.forEach(addRow)}
+function readTable(){
+return [...body.rows].map((tr,i)=>{let [a,b,c]=tr.querySelectorAll('input,select');try{return record(a.value,b.value,c.selectedIndex)}catch(err){b.focus();throw Error('Ca '+(i+1)+' · '+err.message)}})}
+$('manager').onclick=()=>{$('title').textContent=$('heading').textContent;fill(rows);dirty=false;message('');$('manage').showModal();body.closest('.scroll').scrollTop=0};
+$('more').onclick=()=>{if(body.rows.length>=5000)return;addRow();changed();body.lastChild.querySelector('input').focus()};
+function leave(){return !dirty||confirm('Đóng và bỏ các thay đổi chưa lưu?')}
+$('discard').onclick=()=>{if(leave())$('manage').close()};
+$('manage').oncancel=e=>{if(!leave())e.preventDefault()};
+$('apply').onclick=()=>{try{db[key]=readTable();save();dirty=false;$('manage').close();reset()}catch(e){message(e.message)}};
+$('backup').onclick=()=>{if(dirty)return alert('Hãy lưu bảng trước khi sao lưu.');download('Toan-THPT-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(numberedData(),null,2))};
+function csvParse(s){
+s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trimEnd();
+let sep=s.split('\n')[0].includes(';')?';':',',out=[],row=[],v='',quoted=false;
+for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(quoted&&s[i+1]==='"'){v+='"';i++}else quoted=!quoted}
+else if(!quoted&&(c===sep||c==='\n')){row.push(v);v='';if(c==='\n'){out.push(row);row=[]}}else v+=c}
+if(quoted)throw Error('Thiếu dấu nháy trong CSV.');
+row.push(v);out.push(row);return out.filter(a=>a.some(x=>x.trim()))
+}
+const modes=['Tự động','Tùy chỉnh','Chưa có'];
+function quote(v){return '"'+String(v).replace(/^(?=[=+@-])/,"'").replaceAll('"','""')+'"'}
+$('csvOut').onclick=()=>{try{
+let data=readTable().map((r,i)=>[i+1,r.name,link(r,i),modes[mode(r)]]);
+download(key+'.csv','\uFEFF'+[['Ca','Tên bài','Đường dẫn','Liên kết'],...data].map(a=>a.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}catch(e){message(e.message)}};
+function importCSV(txt){
+let data=csvParse(txt),list=readTable(),seen=new Set();
+if(data[0]?.[0].trim().toLowerCase()==='ca')data.shift();
+if(!data.length)throw Error('CSV trống.');
+for(let a of data){
+let [id,name,url='',type='']=a.map(x=>x.trim().replace(/^'(?=[=+@-])/,''));
+if(!/^\d+$/.test(id)||+id<1||+id>5000||seen.has(+id)||a.length<2||a.length>4)throw Error('Dùng mẫu Xuất CSV. Mỗi số ca chỉ xuất hiện một lần.');
+seen.add(+id);let i=+id-1;while(list.length<=i)list.push({});
+let m=type?modes.indexOf(type):url?1:0;
+if(m<0)throw Error('Kiểu liên kết không hợp lệ ở ca '+id);
+if(a.length===2)list[i]={...list[i],name,auto:mode(list[i])===0};
+else{if(m===0&&url&&url!==pathFor(i))m=1;list[i]=record(name,url,m)}
+}
+if(confirm('Cập nhật '+seen.size+' dòng trong '+$('heading').textContent+'? Các ô trống trong CSV có thể xóa dữ liệu.')){fill(list);changed();message('Kiểm tra dữ liệu rồi chọn Lưu bảng.')}
+}
+function choose(restore){
+if(restore&&dirty)return alert('Hãy lưu bảng trước khi khôi phục.');
+let f=$('file');f.value='';f.accept=restore?'.json,.html':'.csv';
+f.onchange=async()=>{try{
+if(!f.files.length)return;let txt=await f.files[0].text();
+if(!restore)return importCSV(txt);
+let match=txt.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/i);
+let data=check(JSON.parse(match?match[1]:txt));if(!Object.keys(data).length)throw Error('Bản sao trống.');
+if(confirm('Thay toàn bộ dữ liệu 3 lớp bằng bản sao này? Hãy sao lưu dữ liệu hiện tại trước khi tiếp tục.')){db=data;save();$('manage').close();reset()}
+}catch(err){alert('Không thể nhập. '+err.message)}};f.click()
+}
+$('csvIn').onclick=()=>choose(false);$('restore').onclick=()=>choose(true);
 render()
 </script></html>
